@@ -1,0 +1,35 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+
+metadata:
+  name: github-actions-deployer
+  namespace: adam-eks-reverse-proxy
+
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames:
+      - service-a
+      - service-b
+    verbs:
+      - get
+      - patch
+      - update
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+
+metadata:
+  name: github-actions-deployer
+  namespace: adam-eks-reverse-proxy
+
+subjects:
+  - kind: Group
+    name: github-actions-deployers
+    apiGroup: rbac.authorization.k8s.io
+
+roleRef:
+  kind: Role
+  name: github-actions-deployer
+  apiGroup: rbac.authorization.k8s.io
